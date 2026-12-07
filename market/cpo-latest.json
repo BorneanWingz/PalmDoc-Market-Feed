@@ -1,9 +1,9 @@
 {
   "source": "MPOB Malaysia CPO Daily Price",
   "sourceUrl": "https://bepi.mpob.gov.my/admin2/price_local_daily_view_cpo_msia.php?more=Y&jenis=6M",
-  "date": "2026-12-03",
-  "price": 4059,
+  "date": "2026-12-04",
+  "price": 4033,
   "currency": "MYR",
   "unit": "RM/tonne",
-  "lastUpdated": "2026-12-06T20:47:38.489Z"
+  "lastUpdated": "2026-12-07T11:51:21.714Z"
 }

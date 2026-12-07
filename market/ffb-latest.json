@@ -1,17 +1,17 @@
 {
   "source": "MPOB Daily FFB Reference Price Summary by Region (Mill Gate)",
-  "sourceUrl": "https://price.mpob.gov.my/pdf/daily/ffb/2026-12-04",
-  "date": "2026-12-04",
+  "sourceUrl": "https://price.mpob.gov.my/pdf/daily/ffb/2026-12-07",
+  "date": "2026-12-07",
   "unit": "RM per 1% OER",
   "regions": {
-    "north": 42.53,
-    "south": 42.81,
-    "central": 42.61,
-    "eastCoast": 42.58,
-    "sabah": 38.39,
-    "sarawak": 38.42
+    "north": 42.86,
+    "south": 43.14,
+    "central": 42.93,
+    "eastCoast": 42.91,
+    "sabah": 38.69,
+    "sarawak": 38.72
   },
   "monthPeriod": "2026-12",
-  "lastUpdate": "04/12/2026 12:00 pm",
-  "lastUpdated": "2026-12-06T17:34:37.394Z"
+  "lastUpdate": "07/12/2026 12:00 pm",
+  "lastUpdated": "2026-12-07T09:19:49.099Z"
 }

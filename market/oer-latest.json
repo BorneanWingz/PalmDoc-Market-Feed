@@ -1,139 +1,139 @@
 {
   "source": "MPOB Prestasi Sawit — Oil Extraction Rate (OER)",
   "sourceUrl": "https://prestasisawit.mpob.gov.my/en/oer",
-  "period": "2026-10",
+  "period": "2026-11",
   "year": 2026,
-  "month": "10",
+  "month": "11",
   "malaysia": {
-    "oerCpo": 20.34,
-    "oerPeninsular": 20.07,
-    "oerSabah": 21.41,
-    "oerSarawak": 19.99,
-    "maxLicensee": 25.87,
-    "minLicensee": 12.68,
-    "millCount": 452
+    "oerCpo": 19.97,
+    "oerPeninsular": 19.69,
+    "oerSabah": 20.75,
+    "oerSarawak": 19.84,
+    "maxLicensee": 24.02,
+    "minLicensee": 11.2,
+    "millCount": 453
   },
   "states": [
     {
       "stateCode": "01",
       "stateName": "Johor",
-      "oerCpo": 20.17,
-      "oerCpko": 46.41,
-      "kerPk": 5.22,
-      "kerPkc": 50.38,
-      "cpoProcessed": 339648.5,
-      "ffbProcessed": 1683723.75
+      "oerCpo": 19.6,
+      "oerCpko": 46.71,
+      "kerPk": 5,
+      "kerPkc": 50.26,
+      "cpoProcessed": 297335.72,
+      "ffbProcessed": 1517199.88
     },
     {
       "stateCode": "02",
       "stateName": "Kedah",
-      "oerCpo": 20.29,
+      "oerCpo": 20.12,
       "oerCpko": 0,
-      "kerPk": 4.82,
+      "kerPk": 4.67,
       "kerPkc": 0,
-      "cpoProcessed": 21525.6,
-      "ffbProcessed": 106105.2
+      "cpoProcessed": 17098.46,
+      "ffbProcessed": 84998.44
     },
     {
       "stateCode": "03",
       "stateName": "Kelantan",
-      "oerCpo": 21.25,
+      "oerCpo": 20.84,
       "oerCpko": 0,
-      "kerPk": 5.14,
+      "kerPk": 4.93,
       "kerPkc": 0,
-      "cpoProcessed": 45539.89,
-      "ffbProcessed": 214309.39
+      "cpoProcessed": 44615.84,
+      "ffbProcessed": 214109.17
     },
     {
       "stateCode": "04",
       "stateName": "Melaka",
-      "oerCpo": 21.46,
+      "oerCpo": 20.63,
       "oerCpko": 48,
-      "kerPk": 4.55,
+      "kerPk": 4.79,
       "kerPkc": 50,
-      "cpoProcessed": 7939.9,
-      "ffbProcessed": 37003.12
+      "cpoProcessed": 5663.3,
+      "ffbProcessed": 27446.59
     },
     {
       "stateCode": "05",
       "stateName": "Negeri Sembilan",
-      "oerCpo": 19.95,
+      "oerCpo": 19.72,
       "oerCpko": 44,
-      "kerPk": 5.04,
-      "kerPkc": 55.94,
-      "cpoProcessed": 77020.16,
-      "ffbProcessed": 386020.16
+      "kerPk": 4.89,
+      "kerPkc": 55.92,
+      "cpoProcessed": 66466.89,
+      "ffbProcessed": 337008.75
     },
     {
       "stateCode": "06",
       "stateName": "Pahang",
-      "oerCpo": 20.15,
-      "oerCpko": 47.51,
-      "kerPk": 4.97,
-      "kerPkc": 48.71,
-      "cpoProcessed": 365273.91,
-      "ffbProcessed": 1812850.62
+      "oerCpo": 19.88,
+      "oerCpko": 47.16,
+      "kerPk": 4.79,
+      "kerPkc": 49.04,
+      "cpoProcessed": 338583.69,
+      "ffbProcessed": 1703546.38
     },
     {
       "stateCode": "07",
       "stateName": "Perak",
-      "oerCpo": 19.61,
-      "oerCpko": 46.22,
-      "kerPk": 5.05,
-      "kerPkc": 47.24,
-      "cpoProcessed": 175434.34,
-      "ffbProcessed": 894410.12
+      "oerCpo": 19.36,
+      "oerCpko": 46.36,
+      "kerPk": 4.82,
+      "kerPkc": 49.72,
+      "cpoProcessed": 143364.03,
+      "ffbProcessed": 740493.38
     },
     {
       "stateCode": "09",
       "stateName": "Pulau Pinang",
-      "oerCpo": 19.98,
+      "oerCpo": 19.55,
       "oerCpko": 0,
-      "kerPk": 5.01,
+      "kerPk": 4.97,
       "kerPkc": 0,
-      "cpoProcessed": 9555.87,
-      "ffbProcessed": 47835.47
+      "cpoProcessed": 7370.76,
+      "ffbProcessed": 37697.18
     },
     {
       "stateCode": "10",
       "stateName": "Selangor",
-      "oerCpo": 19.47,
-      "oerCpko": 46.11,
-      "kerPk": 4.89,
-      "kerPkc": 50.48,
-      "cpoProcessed": 52176.01,
-      "ffbProcessed": 268032.12
+      "oerCpo": 18.99,
+      "oerCpko": 46.17,
+      "kerPk": 4.59,
+      "kerPkc": 50.3,
+      "cpoProcessed": 41045.7,
+      "ffbProcessed": 216160.44
     },
     {
       "stateCode": "11",
       "stateName": "Terengganu",
-      "oerCpo": 20.08,
+      "oerCpo": 19.4,
       "oerCpko": 0,
-      "kerPk": 5.14,
+      "kerPk": 4.76,
       "kerPkc": 0,
-      "cpoProcessed": 59193.1,
-      "ffbProcessed": 294795.78
+      "cpoProcessed": 51920.19,
+      "ffbProcessed": 267570.09
     },
     {
       "stateCode": "13",
       "stateName": "Sabah",
-      "oerCpo": 21.41,
-      "oerCpko": 46.22,
-      "kerPk": 4.6,
-      "kerPkc": 50.68,
-      "cpoProcessed": 490545.88,
-      "ffbProcessed": 2290940
+      "oerCpo": 20.75,
+      "oerCpko": 46.29,
+      "kerPk": 4.3,
+      "kerPkc": 50.87,
+      "cpoProcessed": 444239.38,
+      "ffbProcessed": 2140642.75
     },
     {
       "stateCode": "14",
       "stateName": "Sarawak",
-      "oerCpo": 19.99,
-      "oerCpko": 45.6,
-      "kerPk": 4.25,
-      "kerPkc": 50.46,
-      "cpoProcessed": 509847.09,
-      "ffbProcessed": 2550985.25
+      "oerCpo": 19.84,
+      "oerCpko": 45.7,
+      "kerPk": 4.14,
+      "kerPkc": 50.52,
+      "cpoProcessed": 421863.06,
+      "ffbProcessed": 2125953.25
     }
   ],
-  "lastUpdated": "2026-12-09T23:47:21.089Z"
+  "lastUpdated": "2026-12-10T14:58:53.622Z"
 }

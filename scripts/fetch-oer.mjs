@@ -11,11 +11,10 @@
  *   market/oer-history.json  — full historical archive (all months)
  *   market/oer-latest.json   — latest available month snapshot
  *
- * FAIL-SAFE:  If the API cannot be fetched, parsed, or validated, the
- * script throws and the GitHub Actions workflow fails rather than
- * publishing fabricated or incomplete data.  The last good snapshot in
- * the repo remains available to consumers.  Existing cached months are
- * never overwritten with fewer records — only new months are added.
+ * FAIL-SAFE:  Transient upstream outages preserve the last good snapshot and
+ * allow the workflow to continue. Invalid or malformed data still fails
+ * rather than publishing fabricated or incomplete data. Existing cached
+ * months are never overwritten with fewer records — only new months are added.
  *
  * FFB CONVERSION:  Price/mt = MPOB Price_1% × Graded_OER%
  * The OER data here provides the Graded_OER% used by fetch-ffb-price.mjs.
@@ -44,26 +43,37 @@ const MAX_RETRIES = 5;
 const BASE_DELAY_MS = 2000;
 const REQUEST_DELAY_MS = 1500; // delay between API calls to avoid 429
 
+class UpstreamUnavailableError extends Error {
+  constructor(message, options) {
+    super(message, options);
+    this.name = 'UpstreamUnavailableError';
+  }
+}
+
 async function fetchWithRetry(url, options = {}, retries = MAX_RETRIES) {
+  let lastError;
   for (let attempt = 1; attempt <= retries; attempt += 1) {
+    let delay;
     try {
       const res = await fetch(url, options);
       if (res.ok) return res;
-      if (res.status === 429) {
-        const delay = BASE_DELAY_MS * 3 ** (attempt - 1); // 2s, 6s, 18s, 54s
-        console.warn(`  Rate-limited (429). Waiting ${delay}ms before retry ${attempt}/${retries}…`);
-        await sleep(delay);
-        continue;
+      if (res.status !== 429 && res.status < 500) {
+        throw new Error(`HTTP ${res.status} for ${url}`);
       }
-      if (res.status >= 500) throw new Error(`Server error ${res.status} for ${url}`);
-      throw new Error(`HTTP ${res.status} for ${url}`);
+      lastError = new Error(`HTTP ${res.status} for ${url}`);
+      delay = res.status === 429
+        ? BASE_DELAY_MS * 3 ** (attempt - 1)
+        : BASE_DELAY_MS * 2 ** (attempt - 1);
     } catch (err) {
-      if (attempt === retries) throw err;
-      const delay = BASE_DELAY_MS * 2 ** (attempt - 1);
-      console.warn(`  Attempt ${attempt}/${retries} failed: ${err.message}. Retrying in ${delay}ms…`);
-      await sleep(delay);
+      if (!(err instanceof TypeError)) throw err;
+      lastError = err;
+      delay = BASE_DELAY_MS * 2 ** (attempt - 1);
     }
+    if (attempt === retries) break;
+    console.warn(`  Attempt ${attempt}/${retries} failed: ${lastError.message}. Retrying in ${delay}ms…`);
+    await sleep(delay);
   }
+  throw new UpstreamUnavailableError(`MPOB request failed after ${retries} attempts for ${url}: ${lastError.message}`, { cause: lastError });
 }
 
 async function getCsrfToken() {
@@ -170,7 +180,16 @@ async function main() {
   } catch {
     console.log('No existing history — fetching from scratch.');
   }
-  const months = await buildHistory(existing);
+  let months;
+  try {
+    months = await buildHistory(existing);
+  } catch (error) {
+    if (error instanceof UpstreamUnavailableError && existing?.months?.length) {
+      console.warn(`MPOB OER is unavailable; retaining the last good snapshot through ${existing.to}.`);
+      return;
+    }
+    throw error;
+  }
   if (!months.length) throw new Error('No OER data was fetched. Refusing to publish an empty file.');
   const from = months[0].period;
   const to = months.at(-1).period;
